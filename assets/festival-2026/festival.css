@@ -48,3 +48,19 @@
  .festival-fees { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .festival-event .festival-insert__photo { object-position:57% 58%; }
 }
+
+.festival-marker { position:relative; display:inline-block; }
+.festival-marker::after {
+  content:"";
+  position:absolute;
+  inset-inline:-.06em;
+  bottom:-.05em;
+  height:.25em;
+  background:#a63328;
+  clip-path:polygon(0 57%, 8% 37%, 20% 32%, 34% 24%, 49% 27%, 63% 15%, 77% 22%, 91% 11%, 100% 25%, 98% 63%, 90% 70%, 76% 65%, 60% 78%, 46% 74%, 30% 93%, 15% 85%, 2% 100%);
+  pointer-events:none;
+}
+@media (max-width:300px), (forced-colors:active) {
+  .festival-marker { display:inline; text-decoration:underline; text-underline-offset:.15em; }
+  .festival-marker::after { content:none; }
+}
