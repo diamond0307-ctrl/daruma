@@ -1,0 +1,50 @@
+.festival-insert { position:relative; isolation:isolate; overflow:hidden; color:#2b2218; background:#e3c57d url("weave.webp"); border-block:6px solid #9e3026; }
+.festival-insert::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#f5df9fee 0%,#f5df9fd9 35%,#f5df9f24 65%,transparent 78%); }
+.festival-insert__photo { position:absolute; z-index:-2; right:0; top:0; width:61%; height:100%; object-fit:cover; object-position:68% 34%; }
+.festival-insert__inner { max-width:1160px; margin:auto; min-height:570px; padding:54px 7%; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+.festival-insert__mark { width:84px; height:auto; margin-bottom:10px; }
+.festival-insert__title { font:900 clamp(35px,6vw,81px)/1.06 "Hiragino Mincho ProN","Yu Mincho",serif; margin:0 0 14px; }
+.festival-insert__title span { display:block; font:800 clamp(17px,2vw,25px)/1.4 "Hiragino Sans",sans-serif; }
+.festival-insert__theme { margin:0 0 8px; font-weight:800; font-size:clamp(22px,3.5vw,36px); }
+.festival-insert__day { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-weight:800; margin:0 0 12px; }
+.festival-insert__day strong { font:700 clamp(42px,6.3vw,68px)/1 Georgia,serif; letter-spacing:-.04em; }
+.festival-insert__free { display:inline-block; background:#a72f24; color:#fff9e9; padding:2px 12px; margin:0 0 10px; font-weight:800; font-size:clamp(18px,3vw,24px); }
+.festival-insert__free small { font-size:.64em; }
+.festival-insert__caption { max-width:32ch; font-weight:700; margin:0 0 15px; }
+.festival-insert .button { background:#273723; color:#fff9e9; text-align:center; }
+@media(max-width:700px) {
+ .festival-insert__inner { min-height:510px; padding:28px 5%; }
+ .festival-insert::before { background:linear-gradient(90deg,#fae8b0f5 3%,#f5dfa2ed 41%,#f5df9f65 72%,transparent 100%); }
+ .festival-insert__photo { width:73%; object-position:65% 44%; }
+ .festival-insert__mark { width:61px; }
+ .festival-insert__caption { max-width:24ch; }
+ .festival-insert__day { gap:5px 8px; max-width:210px; }
+ .festival-insert__day span { font-size:15px; }
+ .festival-insert .button { padding-inline:15px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .festival-insert .button { transition:background .2s ease; }
+ .festival-insert .button:hover { background:#435534; }
+}
+
+.festival-details { background:linear-gradient(146deg,#fff4d7,#f5e2b5 65%,#f9edce); padding:clamp(22px,5vw,66px) 7%; color:#2b2218; }
+.festival-details section { max-width:900px; margin-inline:auto; }
+.festival-details h2 { font:800 clamp(23px,4vw,32px)/1.5 "Hiragino Mincho ProN","Yu Mincho",serif; margin-bottom:.55em; }
+.festival-details .take-home-examples { padding-left:1.25rem; }
+.festival-details .take-home-examples li + li { margin-top:.55rem; }
+.festival-details .cash-note { color:#852e24; }
+.festival-details__message { margin-top:2rem; padding:1rem 0 0; border-top:1px solid #9e3026; }
+.festival-details__message p { margin-bottom:.55em; }
+.festival-details .director-signature { text-align:right; margin-bottom:0; font-weight:800; }
+
+.festival-event { scroll-margin-top:0; }
+.festival-event .festival-insert__photo { object-position:66% 53%; }
+.festival-details__booking { scroll-margin-top:30px; margin-top:2rem; }
+.festival-fees { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 12px; }
+.festival-fees div { padding:8px 10px; border-bottom:2px solid #9e3026; background:#fff5d9; }
+.festival-fees dt { font-weight:700; }
+.festival-fees dd { margin:0; font-family:Georgia,"Hiragino Sans",sans-serif; font-size:clamp(18px,3.3vw,26px); font-weight:700; white-space:nowrap; }
+@media (max-width:600px) {
+ .festival-fees { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .festival-event .festival-insert__photo { object-position:57% 58%; }
+}
