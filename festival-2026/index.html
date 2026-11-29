@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<title>参加予約｜だるま農園 感謝祭</title>
+<link rel="stylesheet" href="festival.css">
+</head>
+<body class="festival-page">
+<main>
+<header class="reservation-hero">
+<div class="reservation-hero__copy">
+<img class="festival-mark" src="daruma-mark.png" alt="DARUMA FARM" width="112" height="112">
+<p class="brand">だるま農園 感謝祭</p>
+<h1><span>餅つきと</span><span>門松づくり</span></h1>
+<p class="festival-date"><time datetime="2026-12-28"><strong>12.28</strong><span>月</span></time></p>
+<p class="festival-slots">午前 9:30 ／ 午後 13:30</p>
+<p class="family-price"><strong>子ども無料</strong><span>小学生以下</span></p>
+</div>
+<img class="reservation-hero__photo" src="pounding.webp" alt="子どもが杵で餅をつく様子" width="688" height="1200">
+</header>
+<div class="preview"><strong>12月1日 受付開始予定</strong><span>現在は確認用です。入力内容は送信・保存されません。</span></div>
+<section class="card experience" aria-labelledby="experience-heading">
+<h2 id="experience-heading">家族で体験する、お正月のしたく</h2>
+<div class="experience-photos">
+ <img src="tasting.webp" alt="つきたてのお餅を味わう子ども" width="817" height="1200" loading="lazy">
+ <img src="kadomatsu.webp" alt="竹と松で仕立てた門松" width="900" height="1200" loading="lazy">
+</div>
+<dl class="experience-list">
+ <div><dt>餅をつく、味わう</dt><dd>杵と臼で餅つき。つきたてのお餅をその場で味わいます。</dd></div>
+ <div><dt>門松をつくる</dt><dd>竹や松にふれながら、自分の手で門松を仕立てます。</dd></div>
+ <div><dt>おうちへ持ち帰る</dt><dd>鏡餅とつくった門松を、1予約につき各1個お持ち帰りいただけます。食べる用のお餅は余った分がある場合にお持ち帰りいただけます。</dd></div>
+</dl>
+</section>
+<section class="card" aria-labelledby="take-home-heading">
+<h2 id="take-home-heading">お持ち帰りとお支払い</h2>
+<p><strong>1予約につき、鏡餅と門松を各1個</strong>お持ち帰りいただけます。</p>
+<ul class="take-home-examples">
+ <li><strong>ご家族（大人2名・子ども1名）</strong>は5,000円で、鏡餅と門松を各1個。</li>
+ <li><strong>ご友人同士（大人2名で1予約）</strong>も5,000円で、鏡餅と門松を各1個。</li>
+ <li><strong>大人2名で1人ずつ持ち帰る場合</strong>は、お一人ずつ予約するか、1予約で備考に「各自持ち帰り希望」と記入してください。お一人3,000円ずつ（合計6,000円）を個別にお支払いいただき、鏡餅と門松をお一人に各1個お渡しします。</li>
+</ul>
+<p class="cash-note"><strong>お支払いは当日、会場で現金にてお願いします。</strong></p>
+</section>
+<section class="card director-message" aria-labelledby="form-director-heading">
+ <h2 id="form-director-heading">園長より</h2>
+ <p>だるま農園は竹林や土地を活かし、子どもから大人まで、様々な自然体験（春はタケノコ掘り）ができる施設を目指しています。</p>
+ <p>日々の生活で自然に触れることが減った現代に残していくべき活動として日々竹林の整備やイベント企画をしています。</p>
+ <p>皆様が参加し、楽しんで頂くことが日本の文化や子供達への体験を残していく支援になります。</p>
+ <p>日々のご利用に深く感謝します。</p>
+ <p class="director-signature">だるま農園　園長</p>
+</section>
+<section class="card" aria-labelledby="form-heading">
+<h2 id="form-heading">参加予約フォーム</h2>
+<p>参加費は、材料の準備と、だるま農園でこの体験を続けていくために大切に使わせていただきます。</p>
+<form id="reservation" autocomplete="off">
+<fieldset>
+<legend>参加する時間</legend>
+<div class="slots">
+<label><input type="radio" name="slot" value="午前の部 9:30〜" required>午前 9:30〜</label>
+<label><input type="radio" name="slot" value="午後の部 13:30〜">午後 13:30〜</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>参加人数</legend>
+<div class="people">
+<label>大人 <span class="hint">中学生以上</span>
+<select name="adults" id="adults" required>
+<option value="">選択</option>
+<option value="1">1名</option><option value="2">2名</option><option value="3">3名</option><option value="4">4名</option>
+</select>
+</label>
+<label>子ども <span class="hint">小学生以下・無料</span>
+<input type="number" name="children" id="children" min="0" step="1" required value="0">
+</label>
+</div>
+</fieldset>
+<div class="contact" id="individual-option" hidden>
+<label class="individual-toggle"><input type="checkbox" name="individual" id="individual"> 2名でそれぞれ持ち帰る（各3,000円）</label>
+<p id="individual-note" class="hint">選ぶと、確認画面の備考に「各自持ち帰り希望」が追加されます。備考欄に直接この文言を入力しても、料金が切り替わります。</p>
+</div>
+<div class="price">
+参加費の合計
+<output for="adults children individual" id="total" aria-live="polite">大人の人数を選択</output>
+<span class="hint">大人1名 3,000円／2名 5,000円／3名 7,000円／4名 8,000円</span>
+</div>
+<p class="contact"><label>予約者のお名前<input name="name" type="text" required maxlength="100"></label></p>
+<p class="contact"><label>電話番号<input name="phone" type="tel" required inputmode="tel" maxlength="30"></label></p>
+<p class="contact"><label>メールアドレス<input name="email" type="email" required maxlength="254"></label></p>
+<p class="contact"><label>備考 <span class="hint">任意。連絡事項などをご記入ください。</span><textarea name="notes" id="notes" rows="3" maxlength="500"></textarea></label></p>
+<p class="cash-note">お支払いは当日、会場で現金にてお願いします。</p>
+<button id="confirm" type="button">入力内容を確認する</button>
+</form>
+<section id="review" hidden aria-labelledby="review-heading">
+<h2 id="review-heading" tabindex="-1">入力内容の確認</h2>
+<dl>
+<dt>時間</dt><dd data-field="slot"></dd>
+<dt>参加人数</dt><dd data-field="people"></dd>
+<dt>参加費</dt><dd data-field="total"></dd>
+<dt>お持ち帰り</dt><dd data-field="takeHome"></dd>
+<dt>お支払い</dt><dd>当日、会場で現金</dd>
+<dt>お名前</dt><dd data-field="name"></dd>
+<dt>電話番号</dt><dd data-field="phone"></dd>
+<dt>メール</dt><dd data-field="email"></dd>
+<dt>備考</dt><dd data-field="notes" class="review-notes"></dd>
+</dl>
+<p>ここまでが確認用の画面です。予約受付は行っていません。</p>
+</section>
+</section>
+<footer class="festival-footer">会場　福岡県糟屋郡篠栗町篠栗4530-1<br><a href="https://lin.ee/vsrtwYt">だるま農園の公式LINE</a></footer>
+</main>
+<script>
+const form = document.querySelector('#reservation');
+const adults = document.querySelector('#adults');
+const total = document.querySelector('#total');
+const review = document.querySelector('#review');
+const fees = [0, 3000, 5000, 7000, 8000];
+const yen = new Intl.NumberFormat('ja-JP');
+const individualOption = document.querySelector('#individual-option');
+const individual = document.querySelector('#individual');
+const notesInput = document.querySelector('#notes');
+const individualNote = '各自持ち帰り希望';
+const splitFee = '6,000円（お一人3,000円ずつ）';
+const formatFee = (count) => yen.format(fees[count]) + '円';
+const nameInput = form.elements.namedItem('name');
+const phoneInput = form.elements.namedItem('phone');
+const wantsIndividual = () => adults.value === '2' &&
+  (individual.checked || notesInput.value.includes(individualNote));
+
+function refresh() {
+  const canSplit = adults.value === '2';
+  individualOption.hidden = !canSplit;
+  individual.disabled = !canSplit;
+  if (!canSplit) individual.checked = false;
+  total.textContent = !adults.value ? '大人の人数を選択'
+    : wantsIndividual() ? splitFee : formatFee(Number(adults.value));
+  nameInput.setCustomValidity('');
+  phoneInput.setCustomValidity('');
+  for (const field of review.querySelectorAll('[data-field]')) field.textContent = '';
+  review.hidden = true;
+}
+
+function showReview() {
+  nameInput.setCustomValidity(nameInput.value.trim() ? '' : '予約者のお名前を入力してください。');
+  phoneInput.setCustomValidity(/^[+＋0-9０-９()（）\s\-ー]+$/.test(phoneInput.value) && (phoneInput.value.match(/[0-9０-９]/g) || []).length >= 10 ? '' : '電話番号を確認してください。');
+  if (!form.reportValidity()) return;
+  const input = new FormData(form);
+  const split = wantsIndividual();
+  const notes = notesInput.value.trim();
+  const values = {
+    slot: input.get('slot'),
+    people: '大人 ' + input.get('adults') + '名、子ども ' + input.get('children') + '名',
+    total: split ? splitFee : formatFee(Number(input.get('adults'))),
+    takeHome: split ? 'お一人に鏡餅と門松を各1個（合計各2個）' : '鏡餅と門松を各1個',
+    name: nameInput.value.trim(),
+    phone: phoneInput.value.trim(),
+    email: input.get('email'),
+    notes: split && !notes.includes(individualNote) ? [individualNote, notes].filter(Boolean).join('\n') : notes || 'なし',
+  };
+  for (const field of review.querySelectorAll('[data-field]')) {
+    field.textContent = values[field.dataset.field];
+  }
+  review.hidden = false;
+  document.querySelector('#review-heading').focus();
+}
+
+form.addEventListener('input', refresh);
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  showReview();
+});
+document.querySelector('#confirm').addEventListener('click', showReview);
+refresh();
+</script>
+</body>
+</html>
