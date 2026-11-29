@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src https://daruma-farm-reservations.sekamaru.chatgpt.site">
 <title>参加予約｜だるま農園 感謝祭</title>
 <link rel="stylesheet" href="festival.css">
 </head>
@@ -21,7 +21,7 @@
 </div>
 <img class="reservation-hero__photo" src="pounding.webp" alt="子どもが杵で餅をつく様子" width="688" height="1200">
 </header>
-<div class="preview"><strong>12月1日 受付開始予定</strong><span>現在は確認用です。入力内容は送信・保存されません。</span></div>
+<div class="preview" id="booking-state" role="status"><strong>受付状況を確認しています。</strong></div>
 <section class="card" aria-labelledby="take-home-heading">
 <h2 id="take-home-heading">お持ち帰りとお支払い</h2>
 <p><strong>1予約につき、鏡餅と門松を各1個</strong>お持ち帰りいただけます。</p>
@@ -47,8 +47,8 @@
 <fieldset>
 <legend>参加する時間</legend>
 <div class="slots">
-<label><input type="radio" name="slot" value="午前の部 9:30〜" required>午前 9:30〜</label>
-<label><input type="radio" name="slot" value="午後の部 13:30〜">午後 13:30〜</label>
+<label><input type="radio" name="slot" value="am" required>午前 9:30〜</label>
+<label><input type="radio" name="slot" value="pm">午後 13:30〜</label>
 </div>
 </fieldset>
 <fieldset>
@@ -79,6 +79,7 @@
 <p class="contact"><label>メールアドレス<input name="email" type="email" required maxlength="254"></label></p>
 <p class="contact"><label>備考 <span class="hint">任意。連絡事項などをご記入ください。</span><textarea name="notes" id="notes" rows="3" maxlength="500"></textarea></label></p>
 <p class="cash-note">お支払いは当日、会場で現金にてお願いします。</p>
+<p class="hint">入力された連絡先は、感謝祭の予約確認と当日の連絡に使用します。</p>
 <button id="confirm" type="button">入力内容を確認する</button>
 </form>
 <section id="review" hidden aria-labelledby="review-heading">
@@ -94,8 +95,11 @@
 <dt>メール</dt><dd data-field="email"></dd>
 <dt>備考</dt><dd data-field="notes" class="review-notes"></dd>
 </dl>
-<p>ここまでが確認用の画面です。予約受付は行っていません。</p>
+<p>送信後、農園からの連絡をもって予約が確定します。</p>
+<button id="send-booking" type="button" disabled>申込みを送信する</button>
+<p id="send-error" role="alert"></p>
 </section>
+<section id="booking-success" role="status" tabindex="-1" hidden></section>
 </section>
 <footer class="festival-footer">会場　福岡県糟屋郡篠栗町篠栗4530-1<br><a href="https://lin.ee/vsrtwYt">だるま農園の公式LINE</a></footer>
 </main>
@@ -104,6 +108,17 @@ const form = document.querySelector('#reservation');
 const adults = document.querySelector('#adults');
 const total = document.querySelector('#total');
 const review = document.querySelector('#review');
+const endpoint = 'https://daruma-farm-reservations.sekamaru.chatgpt.site/api/festival-bookings';
+const slotNames = {am:'午前の部 9:30〜',pm:'午後の部 13:30〜'};
+const bookingState = document.querySelector('#booking-state');
+const sendButton = document.querySelector('#send-booking');
+const sendError = document.querySelector('#send-error');
+const success = document.querySelector('#booking-success');
+let openSlots = [];
+let reviewed = null;
+let sending = false;
+let uncertain = false;
+let saved = false;
 const fees = [0, 3000, 5000, 7000, 8000];
 const yen = new Intl.NumberFormat('ja-JP');
 const individualOption = document.querySelector('#individual-option');
@@ -117,6 +132,10 @@ const phoneInput = form.elements.namedItem('phone');
 const wantsIndividual = () => adults.value === '2' &&
   (individual.checked || notesInput.value.includes(individualNote));
 
+function updateSendButton() {
+  sendButton.disabled = sending || saved || !reviewed || (!uncertain && !openSlots.includes(reviewed.slot));
+}
+
 function refresh() {
   const canSplit = adults.value === '2';
   individualOption.hidden = !canSplit;
@@ -128,17 +147,32 @@ function refresh() {
   phoneInput.setCustomValidity('');
   for (const field of review.querySelectorAll('[data-field]')) field.textContent = '';
   review.hidden = true;
+  reviewed = null;
+  sendError.textContent = '';
+  updateSendButton();
 }
 
 function showReview() {
+  if (sending || uncertain || saved) return;
   nameInput.setCustomValidity(nameInput.value.trim() ? '' : '予約者のお名前を入力してください。');
   phoneInput.setCustomValidity(/^[+＋0-9０-９()（）\s\-ー]+$/.test(phoneInput.value) && (phoneInput.value.match(/[0-9０-９]/g) || []).length >= 10 ? '' : '電話番号を確認してください。');
   if (!form.reportValidity()) return;
   const input = new FormData(form);
   const split = wantsIndividual();
   const notes = notesInput.value.trim();
-  const values = {
+  reviewed ??= {
+    requestKey: crypto.randomUUID(),
     slot: input.get('slot'),
+    adults: Number(input.get('adults')),
+    children: Number(input.get('children')),
+    individual: split,
+    name: nameInput.value.trim(),
+    phone: phoneInput.value.trim(),
+    email: input.get('email').trim(),
+    notes,
+  };
+  const values = {
+    slot: slotNames[reviewed.slot],
     people: '大人 ' + input.get('adults') + '名、子ども ' + input.get('children') + '名',
     total: split ? splitFee : formatFee(Number(input.get('adults'))),
     takeHome: split ? 'お一人に鏡餅と門松を各1個（合計各2個）' : '鏡餅と門松を各1個',
@@ -151,6 +185,7 @@ function showReview() {
     field.textContent = values[field.dataset.field];
   }
   review.hidden = false;
+  updateSendButton();
   document.querySelector('#review-heading').focus();
 }
 
@@ -160,7 +195,70 @@ form.addEventListener('submit', (event) => {
   showReview();
 });
 document.querySelector('#confirm').addEventListener('click', showReview);
+function lockInputs(locked) {
+  for (const field of form.elements) field.disabled = locked;
+  if (!locked) individual.disabled = adults.value !== '2';
+}
+
+async function loadStatus() {
+  try {
+    const response = await fetch(endpoint, {cache:'no-store'});
+    if (!response.ok) throw new Error();
+    const state = await response.json();
+    openSlots = state.openSlots;
+    bookingState.textContent = state.phase === 'open' ? '参加申込みを受付中です。'
+      : state.phase === 'closed' ? '受付は終了しました。'
+      : '12月1日 0:00（日本時間）受付開始。現在は入力内容の確認までできます。';
+  } catch {
+    bookingState.textContent = '受付状況を確認できません。ページを再読み込みしてください。';
+  }
+  updateSendButton();
+}
+
+async function sendBooking() {
+  if (sendButton.disabled || !reviewed) return;
+  sending = true;
+  lockInputs(true);
+  sendError.textContent = '';
+  sendButton.textContent = '送信中…';
+  updateSendButton();
+  try {
+    const response = await fetch(endpoint, {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(reviewed),
+    });
+    const result = await response.json();
+    if (response.ok && typeof result.id === 'string') {
+      saved = true;
+      form.reset();
+      for (const field of review.querySelectorAll('[data-field]')) field.textContent = '';
+      review.hidden = true;
+      form.hidden = true;
+      reviewed = null;
+      success.textContent = '申込みを受け付けました。受付番号 ' + result.id
+        + '。参加費 ' + yen.format(result.fee) + '円。農園からの連絡をお待ちください。';
+      success.hidden = false;
+      success.focus();
+    } else if (response.status >= 400 && response.status < 500) {
+      uncertain = false;
+      sendError.textContent = result.error || '受付できませんでした。入力をご確認ください。';
+      void loadStatus();
+    } else {
+      throw new Error();
+    }
+  } catch {
+    uncertain = true;
+    sendError.textContent = '受付結果を確認できません。入力内容を保持したまま、もう一度送信をお試しください。';
+  } finally {
+    sending = false;
+    if (!saved && !uncertain) lockInputs(false);
+    sendButton.textContent = uncertain ? '同じ内容でもう一度送信する' : '申込みを送信する';
+    updateSendButton();
+  }
+}
+
+sendButton.addEventListener('click', sendBooking);
 refresh();
+void loadStatus();
 </script>
 </body>
 </html>
