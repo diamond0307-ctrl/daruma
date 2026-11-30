@@ -7,7 +7,7 @@ body.festival-page { margin:0; color:var(--ink); background:#f4f4f4 url("weave-g
 .reservation-hero { position:relative; overflow:hidden; display:grid; grid-template-columns:1.12fr .88fr; min-height:440px; margin:0 -20px; border-bottom:7px solid var(--accent); background:#f4f4f4 url("weave-gray.webp"); isolation:isolate; }
 .reservation-hero__copy { position:relative; z-index:1; padding:32px 0 37px 38px; }
 .reservation-hero__copy::before { content:""; position:absolute; inset:0 -36% 0 0; z-index:-1; background:linear-gradient(90deg,#ffffffeb 22%,#ffffff80 60%,transparent); }
-.reservation-hero__photo { position:absolute; z-index:-2; top:0; right:0; width:54%; height:100%; object-fit:cover; object-position:60% 46%; filter:grayscale(1); }
+.reservation-hero__photo { position:absolute; z-index:-2; top:0; right:0; width:54%; height:100%; object-fit:cover; object-position:60% 46%; }
 .festival-mark { width:102px; height:auto; margin-bottom:19px; filter:grayscale(1); }
 .brand { font-weight:800; margin:0; }
 .reservation-hero h1 { font:900 clamp(30px,6.2vw,54px)/1.24 "Hiragino Mincho ProN","Yu Mincho",serif; margin:.24em 0 .35em; color:var(--ink); text-wrap:balance; }
