@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src https://daruma-farm-reservations.sekamaru.chatgpt.site">
 <title>参加予約｜だるま農園 感謝祭</title>
-<link rel="stylesheet" href="festival.css">
+<link rel="stylesheet" href="festival.css?v=20261130-form-letter">
 </head>
 <body class="festival-page">
 <main>
@@ -22,27 +22,8 @@
 <img class="reservation-hero__photo" src="pounding.webp" alt="子どもが杵で餅をつく様子" width="688" height="1200">
 </header>
 <div class="preview" id="booking-state" role="status"><strong>受付状況を確認しています。</strong></div>
-<section class="card" aria-labelledby="take-home-heading">
-<h2 id="take-home-heading">お持ち帰りとお支払い</h2>
-<p><strong>1予約につき、鏡餅と門松を各1個</strong>お持ち帰りいただけます。</p>
-<ul class="take-home-examples">
- <li><strong>ご家族（大人2名・子ども1名）</strong>は5,000円で、鏡餅と門松を各1個。</li>
- <li><strong>ご友人同士（大人2名で1予約）</strong>も5,000円で、鏡餅と門松を各1個。</li>
- <li><strong>大人2名で1人ずつ持ち帰る場合</strong>は、お一人ずつ予約するか、1予約で備考に「各自持ち帰り希望」と記入してください。お一人3,000円ずつ（合計6,000円）を個別にお支払いいただき、鏡餅と門松をお一人に各1個お渡しします。</li>
-</ul>
-<p class="cash-note"><strong>お支払いは当日、会場で現金にてお願いします。</strong></p>
-</section>
-<section class="card director-message" aria-labelledby="form-director-heading">
- <h2 id="form-director-heading">園長より</h2>
- <p>だるま農園は竹林や土地を活かし、子どもから大人まで、様々な自然体験（春はタケノコ掘り）ができる施設を目指しています。</p>
- <p>日々の生活で自然に触れることが減った現代に残していくべき活動として日々竹林の整備やイベント企画をしています。</p>
- <p>皆様が参加し、楽しんで頂くことが日本の文化や子供達への体験を残していく支援になります。</p>
- <p>日々のご利用に深く感謝します。</p>
- <p class="director-signature">だるま農園　園長</p>
-</section>
 <section class="card" aria-labelledby="form-heading">
 <h2 id="form-heading">参加予約フォーム</h2>
-<p>参加費は、材料の準備と、だるま農園でこの体験を続けていくために大切に使わせていただきます。</p>
 <form id="reservation" autocomplete="off">
 <fieldset>
 <legend>参加する時間</legend>
@@ -69,15 +50,15 @@
 <label class="individual-toggle"><input type="checkbox" name="individual" id="individual"> 2名でそれぞれ持ち帰る（各3,000円）</label>
 <p id="individual-note" class="hint">選ぶと、確認画面の備考に「各自持ち帰り希望」が追加されます。備考欄に直接この文言を入力しても、料金が切り替わります。</p>
 </div>
+<p class="contact"><label>予約者のお名前<input name="name" type="text" required maxlength="100"></label></p>
+<p class="contact"><label>電話番号<input name="phone" type="tel" required inputmode="tel" maxlength="30"></label></p>
+<p class="contact"><label>メールアドレス<input name="email" type="email" required maxlength="254"></label></p>
+<p class="contact"><label>備考 <span class="hint">任意。連絡事項などをご記入ください。</span><textarea name="notes" id="notes" rows="3" maxlength="500"></textarea></label></p>
 <div class="price">
 参加費の合計
 <output for="adults children individual" id="total" aria-live="polite">大人の人数を選択</output>
 <span class="hint">大人1名 3,000円／2名 5,000円／3名 7,000円／4名 8,000円</span>
 </div>
-<p class="contact"><label>予約者のお名前<input name="name" type="text" required maxlength="100"></label></p>
-<p class="contact"><label>電話番号<input name="phone" type="tel" required inputmode="tel" maxlength="30"></label></p>
-<p class="contact"><label>メールアドレス<input name="email" type="email" required maxlength="254"></label></p>
-<p class="contact"><label>備考 <span class="hint">任意。連絡事項などをご記入ください。</span><textarea name="notes" id="notes" rows="3" maxlength="500"></textarea></label></p>
 <p class="cash-note">お支払いは当日、会場で現金にてお願いします。</p>
 <p class="hint">入力された連絡先は、感謝祭の予約確認と当日の連絡に使用します。</p>
 <button id="confirm" type="button">入力内容を確認する</button>
@@ -101,6 +82,27 @@
 </section>
 <section id="booking-success" role="status" tabindex="-1" hidden></section>
 </section>
+<section class="card" aria-labelledby="take-home-heading">
+<h2 id="take-home-heading">お持ち帰りとお支払い</h2>
+<p><strong>1予約につき、鏡餅と門松を各1個</strong>お持ち帰りいただけます。</p>
+<ul class="take-home-examples">
+ <li><strong>ご家族（大人2名・子ども1名）</strong>は5,000円で、鏡餅と門松を各1個。</li>
+ <li><strong>ご友人同士（大人2名で1予約）</strong>も5,000円で、鏡餅と門松を各1個。</li>
+ <li><strong>大人2名で1人ずつ持ち帰る場合</strong>は、お一人ずつ予約するか、1予約で備考に「各自持ち帰り希望」と記入してください。お一人3,000円ずつ（合計6,000円）を個別にお支払いいただき、鏡餅と門松をお一人に各1個お渡しします。</li>
+</ul>
+<p class="cash-note"><strong>お支払いは当日、会場で現金にてお願いします。</strong></p>
+<p>参加費は、材料の準備と、だるま農園でこの体験を続けていくために大切に使わせていただきます。</p>
+</section>
+<div class="director-letter-zone">
+<section class="card director-message" aria-labelledby="form-director-heading">
+ <h2 id="form-director-heading">園長より</h2>
+ <p>だるま農園は竹林や土地を活かし、子どもから大人まで、様々な自然体験（春はタケノコ掘り）ができる施設を目指しています。</p>
+ <p>日々の生活で自然に触れることが減った現代に残していくべき活動として日々竹林の整備やイベント企画をしています。</p>
+ <p>皆様が参加し、楽しんで頂くことが<strong class="director-emphasis">日本の文化や子供達への体験</strong>を残していく支援になります。</p>
+ <p>日々のご利用に深く感謝します。</p>
+ <p class="director-signature">だるま農園　園長</p>
+</section>
+</div>
 <footer class="festival-footer">会場　福岡県糟屋郡篠栗町篠栗4530-1<br><a href="https://lin.ee/vsrtwYt">だるま農園の公式LINE</a></footer>
 </main>
 <script>
