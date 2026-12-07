@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src https://daruma-farm-reservations.sekamaru.chatgpt.site">
 <title>参加予約｜だるま農園 感謝祭</title>
-<link rel="stylesheet" href="festival.css?v=20261207-confirmation-line">
+<link rel="stylesheet" href="festival.css?v=20261207-auto-confirm">
 </head>
 <body class="festival-page">
 <main>
@@ -76,18 +76,13 @@
 <dt>メール</dt><dd data-field="email"></dd>
 <dt>備考</dt><dd data-field="notes" class="review-notes"></dd>
 </dl>
-<p>農園が確認した後に予約が確定します。送信後の画面で、確定通知を受け取るLINEを連携できます。</p>
+<p>送信が完了すると予約が確定します。</p>
 <button id="send-booking" type="button" disabled>申込みを送信する</button>
 <p id="send-error" role="alert"></p>
 </section>
 <section id="booking-success" tabindex="-1" hidden aria-labelledby="booking-success-heading">
 <h2 id="booking-success-heading">申込みを受け付けました</h2>
 <p id="booking-success-details" role="status"></p>
-<div id="booking-line-link" hidden>
-<p>LINEで確定通知を受け取る場合は、だるま農園の公式LINEを友だち追加し、トークに表示される連携メッセージを送信してください。</p>
-<p><a id="booking-line-open" href="https://lin.ee/vsrtwYt" rel="noreferrer">公式LINEを開いて予約を連携する</a></p>
-<p class="hint">LINE連携をしない場合は、農園からメールで確定をお知らせします。</p>
-</div>
 </section>
 </section>
 <section class="card" aria-labelledby="take-home-heading">
@@ -124,9 +119,8 @@ const bookingState = document.querySelector('#booking-state');
 const sendButton = document.querySelector('#send-booking');
 const sendError = document.querySelector('#send-error');
 const success = document.querySelector('#booking-success');
+const successHeading = document.querySelector('#booking-success-heading');
 const successDetails = document.querySelector('#booking-success-details');
-const linePanel = document.querySelector('#booking-line-link');
-const lineOpen = document.querySelector('#booking-line-open');
 let openSlots = [];
 let reviewed = null;
 let sending = false;
@@ -247,12 +241,13 @@ async function sendBooking() {
       review.hidden = true;
       form.hidden = true;
       reviewed = null;
-      successDetails.textContent = '受付番号 ' + result.id + '。参加費 ' + yen.format(result.fee)
-        + '円。農園からの確定の連絡をお待ちください。';
-      if (typeof result.lineLink === 'string' && /^だるま餅つき予約連携 M-[A-F0-9]{12} [a-f0-9]{64}$/.test(result.lineLink)) {
-        lineOpen.href = 'https://line.me/R/oaMessage/%40931gpnme/?' + encodeURIComponent(result.lineLink);
-        linePanel.hidden = false;
-      }
+      const bookingStatus = result.status;
+      successHeading.textContent = bookingStatus === 'confirmed' ? 'ご予約が確定しました'
+        : bookingStatus === 'cancelled' ? 'この予約は取り消されています' : '申込みを受け付けました';
+      const slot = slotNames[result.slot];
+      successDetails.textContent = '受付番号 ' + result.id + '。'
+        + (slot ? ' 参加時間 12月28日（月）' + slot + '。' : '')
+        + ' 参加費 ' + yen.format(result.fee) + '円。';
       success.hidden = false;
       success.focus();
     } else if (response.status >= 400 && response.status < 500) {
